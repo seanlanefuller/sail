@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sailing Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app-container">
+        <div id="simulation-area">
+            <canvas id="sim-canvas"></canvas>
+            <div id="wind-overlay">
+                <div id="wind-sock"></div>
+            </div>
+            <button id="audio-toggle" class="icon-btn" title="Toggle Audio">🔇</button>
+        </div>
+
+        <aside id="controls-area">
+            <h1>Sailing Sim</h1>
+
+            <div class="panel data-panel">
+                <h2>Data</h2>
+                <div class="data-row">
+                    <span class="label">Boat Speed:</span>
+                    <span class="value" id="boat-speed">0.0 kn</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">Heading:</span>
+                    <span class="value" id="heading">000°</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">Pos:</span>
+                    <span class="value" id="coords">0, 0</span>
+                </div>
+                <!-- Wind Data -->
+                <div class="data-row">
+                    <span class="label">True Wind:</span>
+                    <span class="value" id="true-wind">0.0 kn</span>
+                </div>
+                <div class="data-row">
+                    <span class="label">Apparent Wind:</span>
+                    <span class="value" id="app-wind">0.0 kn</span>
+                </div>
+            </div>
+
+            <div class="panel controls-panel">
+                <h2>Simulation</h2>
+                <div class="control-group">
+                    <label for="sim-rate-control">Sim Rate (Speed)</label>
+                    <input type="range" id="sim-rate-control" min="50" max="500" value="100" step="10">
+                    <div class="control-value" id="sim-rate-val">100%</div>
+                </div>
+            </div>
+
+            <div class="panel controls-panel">
+                <h2>Controls</h2>
+
+                <div class="control-group">
+                    <label for="rudder-control">Rudder (Tiller)</label>
+                    <input type="range" id="rudder-control" min="-45" max="45" value="0" step="1">
+                    <div class="control-value" id="rudder-val">0°</div>
+                </div>
+
+                <div class="control-group">
+                    <button id="btn-anchor" class="action-btn">Drop Anchor</button>
+                </div>
+
+                <div class="control-group">
+                    <button id="btn-autopilot" class="action-btn">Autopilot: Off</button>
+                </div>
+
+                <div class="control-group">
+                    <label for="sail-control">Main Sheet (Angle)</label>
+                    <input type="range" id="sail-control" min="0" max="90" value="0" step="1">
+                    <div class="control-value" id="sail-val">0°</div>
+                </div>
+
+                <div class="control-group">
+                    <button id="furl-btn" class="action-btn">Furl Sails</button>
+                </div>
+            </div>
+
+            <div class="panel help-panel">
+                <button id="help-btn" class="secondary-btn">How to Sail?</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Sailing Guide</h2>
+            <div class="scroll-content" id="help-content">
+                <h3>Essential Controls</h3>
+                <ul>
+                    <li><strong>Rudder (Tiller/Wheel):</strong> Used to steer. Pushing a tiller towards the sail turns
+                        the boat into the wind (Tacking), pulling away turns it away (Gybing). In this sim, the slider
+                        represents the rudder angle directly.</li>
+                    <li><strong>Sheets (Sail Angle):</strong> Controls the sail trim. Pulling them in tightens the sail
+                        for upwind sailing; letting them out catches wind from behind.</li>
+                    <li><strong>Halyards (Furl/Unfurl):</strong> Ropes used to raise (unfurl) and lower (furl) the
+                        sails.</li>
+                </ul>
+
+                <h3>Visual Aids</h3>
+                <ul>
+                    <li><strong>Wind Sock/Arrows:</strong> Indicates True Wind direction relative to the water.</li>
+                    <li><strong>Telltales (Coming Soon):</strong> Ribbons on the sail that show airflow. If they stream
+                        back, airflow is smooth. If they flutter, the sail is stalling or luffing.</li>
+                </ul>
+
+                <h3>Points of Sail</h3>
+                <ul>
+                    <li><strong>No-Go Zone:</strong> Approx 45° into the wind. The boat cannot sail here.</li>
+                    <li><strong>Close Hauled:</strong> Sailing as close to wind as possible. Pull sheets in tight!</li>
+                    <li><strong>Reach:</strong> Wind from the side. Ease sheets halfway. Fastest point of sail.</li>
+                    <li><strong>Run:</strong> Wind from behind. Ease sheets fully out.</li>
+                </ul>
+
+                <h3>Physics Tips</h3>
+                <p>The boat is powered by the difference between air pressure on the two sides of the sail (Lift) and
+                    the push of the wind (Drag).</p>
+                <p><strong>Apparent Wind:</strong> As you speed up, the wind feels like it's coming more from ahead. You
+                    must trim your sails to the *Apparent Wind*, not the True Wind.</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
